@@ -1,0 +1,310 @@
+Thu 23 Apr 2026 19:32:42 INFO  ['combined.py']
+Thu 23 Apr 2026 19:32:42 INFO  
+General Hyper Parameters:
+gpu_id = 0
+use_gpu = True
+seed = 2020
+state = INFO
+reproducibility = True
+data_path = dataset/combined
+checkpoint_dir = saved
+show_progress = True
+save_dataset = False
+dataset_save_path = None
+save_dataloaders = False
+dataloaders_save_path = None
+log_wandb = False
+
+Training Hyper Parameters:
+epochs = 300
+train_batch_size = 2048
+learner = adam
+learning_rate = 0.001
+train_neg_sample_args = {'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}
+eval_step = 1
+stopping_step = 10
+clip_grad_norm = None
+weight_decay = 0.0
+loss_decimal_place = 4
+
+Evaluation Hyper Parameters:
+eval_args = {'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'RO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}
+repeatable = False
+metrics = ['Recall', 'MRR', 'NDCG', 'Hit', 'Precision']
+topk = [10]
+valid_metric = MRR@10
+valid_metric_bigger = True
+eval_batch_size = 4096
+metric_decimal_place = 4
+
+Dataset Hyper Parameters:
+field_separator = 	
+seq_separator =  
+USER_ID_FIELD = user_id
+ITEM_ID_FIELD = item_id
+RATING_FIELD = rating
+TIME_FIELD = timestamp
+seq_len = None
+LABEL_FIELD = label
+threshold = None
+NEG_PREFIX = neg_
+load_col = {'inter': ['user_id', 'item_id']}
+unload_col = None
+unused_col = None
+additional_feat_suffix = None
+rm_dup_inter = None
+val_interval = None
+filter_inter_by_user_or_item = True
+user_inter_num_interval = [0,inf)
+item_inter_num_interval = [0,inf)
+alias_of_user_id = None
+alias_of_item_id = None
+alias_of_entity_id = None
+alias_of_relation_id = None
+preload_weight = None
+normalize_field = None
+normalize_all = None
+ITEM_LIST_LENGTH_FIELD = item_length
+LIST_SUFFIX = _list
+MAX_ITEM_LIST_LENGTH = 50
+POSITION_FIELD = position_id
+HEAD_ENTITY_ID_FIELD = head_id
+TAIL_ENTITY_ID_FIELD = tail_id
+RELATION_ID_FIELD = relation_id
+ENTITY_ID_FIELD = entity_id
+benchmark_filename = None
+
+Other Hyper Parameters: 
+worker = 0
+wandb_project = recbole
+shuffle = True
+require_pow = False
+enable_amp = False
+enable_scaler = False
+transform = None
+mf_embedding_size = 64
+mlp_embedding_size = 64
+mlp_hidden_size = [128, 64]
+dropout_prob = 0.1
+mf_train = True
+mlp_train = True
+use_pretrain = False
+mf_pretrain_path = None
+mlp_pretrain_path = None
+numerical_features = []
+discretization = None
+kg_reverse_r = False
+entity_kg_num_interval = [0,inf)
+relation_kg_num_interval = [0,inf)
+MODEL_TYPE = ModelType.GENERAL
+MODEL_INPUT_TYPE = InputType.POINTWISE
+eval_type = EvaluatorType.RANKING
+single_spec = True
+local_rank = 0
+device = cpu
+valid_neg_sample_args = {'distribution': 'uniform', 'sample_num': 'none'}
+test_neg_sample_args = {'distribution': 'uniform', 'sample_num': 'none'}
+
+
+Thu 23 Apr 2026 19:32:42 INFO  combined
+The number of users: 5571
+Average actions of users: 18.850987432675044
+The number of items: 1882
+Average actions of items: 55.8213716108453
+The number of inters: 105000
+The sparsity of the dataset: 98.99853328045589%
+Remain Fields: ['user_id', 'item_id']
+Thu 23 Apr 2026 19:32:42 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Thu 23 Apr 2026 19:32:42 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'RO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+Thu 23 Apr 2026 19:32:42 INFO  NeuMF(
+  (user_mf_embedding): Embedding(5571, 64)
+  (item_mf_embedding): Embedding(1882, 64)
+  (user_mlp_embedding): Embedding(5571, 64)
+  (item_mlp_embedding): Embedding(1882, 64)
+  (mlp_layers): MLPLayers(
+    (mlp_layers): Sequential(
+      (0): Dropout(p=0.1, inplace=False)
+      (1): Linear(in_features=128, out_features=128, bias=True)
+      (2): ReLU()
+      (3): Dropout(p=0.1, inplace=False)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+      (5): ReLU()
+    )
+  )
+  (predict_layer): Linear(in_features=128, out_features=1, bias=True)
+  (sigmoid): Sigmoid()
+  (loss): BCEWithLogitsLoss()
+)
+Trainable parameters: 978881
+Thu 23 Apr 2026 19:32:43 INFO  FLOPs: 24960.0
+Thu 23 Apr 2026 19:32:45 INFO  epoch 0 training [time: 1.51s, train loss: 49.3935]
+Thu 23 Apr 2026 19:32:46 INFO  epoch 0 evaluating [time: 1.22s, valid_score: 0.203200]
+Thu 23 Apr 2026 19:32:46 INFO  valid result: 
+recall@10 : 0.0984    mrr@10 : 0.2032    ndcg@10 : 0.1097    hit@10 : 0.4945    precision@10 : 0.0789
+Thu 23 Apr 2026 19:32:46 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:32:48 INFO  epoch 1 training [time: 1.45s, train loss: 40.0458]
+Thu 23 Apr 2026 19:32:49 INFO  epoch 1 evaluating [time: 1.22s, valid_score: 0.227500]
+Thu 23 Apr 2026 19:32:49 INFO  valid result: 
+recall@10 : 0.1018    mrr@10 : 0.2275    ndcg@10 : 0.1123    hit@10 : 0.4895    precision@10 : 0.0783
+Thu 23 Apr 2026 19:32:49 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:32:51 INFO  epoch 2 training [time: 1.40s, train loss: 38.7774]
+Thu 23 Apr 2026 19:32:52 INFO  epoch 2 evaluating [time: 1.26s, valid_score: 0.268400]
+Thu 23 Apr 2026 19:32:52 INFO  valid result: 
+recall@10 : 0.1154    mrr@10 : 0.2684    ndcg@10 : 0.1387    hit@10 : 0.5346    precision@10 : 0.0967
+Thu 23 Apr 2026 19:32:52 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:32:53 INFO  epoch 3 training [time: 1.48s, train loss: 36.1255]
+Thu 23 Apr 2026 19:32:55 INFO  epoch 3 evaluating [time: 1.23s, valid_score: 0.299800]
+Thu 23 Apr 2026 19:32:55 INFO  valid result: 
+recall@10 : 0.1505    mrr@10 : 0.2998    ndcg@10 : 0.1654    hit@10 : 0.6098    precision@10 : 0.1165
+Thu 23 Apr 2026 19:32:55 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:32:56 INFO  epoch 4 training [time: 1.42s, train loss: 33.4551]
+Thu 23 Apr 2026 19:32:57 INFO  epoch 4 evaluating [time: 1.23s, valid_score: 0.305200]
+Thu 23 Apr 2026 19:32:57 INFO  valid result: 
+recall@10 : 0.166    mrr@10 : 0.3052    ndcg@10 : 0.176    hit@10 : 0.6379    precision@10 : 0.125
+Thu 23 Apr 2026 19:32:57 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:32:59 INFO  epoch 5 training [time: 1.41s, train loss: 31.3593]
+Thu 23 Apr 2026 19:33:00 INFO  epoch 5 evaluating [time: 1.23s, valid_score: 0.309600]
+Thu 23 Apr 2026 19:33:00 INFO  valid result: 
+recall@10 : 0.1651    mrr@10 : 0.3096    ndcg@10 : 0.1766    hit@10 : 0.6449    precision@10 : 0.1266
+Thu 23 Apr 2026 19:33:00 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:01 INFO  epoch 6 training [time: 1.46s, train loss: 29.8019]
+Thu 23 Apr 2026 19:33:03 INFO  epoch 6 evaluating [time: 1.29s, valid_score: 0.300400]
+Thu 23 Apr 2026 19:33:03 INFO  valid result: 
+recall@10 : 0.1609    mrr@10 : 0.3004    ndcg@10 : 0.1724    hit@10 : 0.6259    precision@10 : 0.1248
+Thu 23 Apr 2026 19:33:04 INFO  epoch 7 training [time: 1.41s, train loss: 28.8717]
+Thu 23 Apr 2026 19:33:05 INFO  epoch 7 evaluating [time: 1.24s, valid_score: 0.304600]
+Thu 23 Apr 2026 19:33:05 INFO  valid result: 
+recall@10 : 0.1624    mrr@10 : 0.3046    ndcg@10 : 0.1764    hit@10 : 0.6339    precision@10 : 0.1292
+Thu 23 Apr 2026 19:33:07 INFO  epoch 8 training [time: 1.43s, train loss: 27.7131]
+Thu 23 Apr 2026 19:33:08 INFO  epoch 8 evaluating [time: 1.20s, valid_score: 0.296800]
+Thu 23 Apr 2026 19:33:08 INFO  valid result: 
+recall@10 : 0.1609    mrr@10 : 0.2968    ndcg@10 : 0.1768    hit@10 : 0.6359    precision@10 : 0.1324
+Thu 23 Apr 2026 19:33:09 INFO  epoch 9 training [time: 1.43s, train loss: 26.9880]
+Thu 23 Apr 2026 19:33:11 INFO  epoch 9 evaluating [time: 1.40s, valid_score: 0.299900]
+Thu 23 Apr 2026 19:33:11 INFO  valid result: 
+recall@10 : 0.1618    mrr@10 : 0.2999    ndcg@10 : 0.1773    hit@10 : 0.6329    precision@10 : 0.1318
+Thu 23 Apr 2026 19:33:13 INFO  epoch 10 training [time: 2.60s, train loss: 26.4789]
+Thu 23 Apr 2026 19:33:16 INFO  epoch 10 evaluating [time: 2.15s, valid_score: 0.316400]
+Thu 23 Apr 2026 19:33:16 INFO  valid result: 
+recall@10 : 0.167    mrr@10 : 0.3164    ndcg@10 : 0.1852    hit@10 : 0.6469    precision@10 : 0.137
+Thu 23 Apr 2026 19:33:16 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:18 INFO  epoch 11 training [time: 2.40s, train loss: 25.4866]
+Thu 23 Apr 2026 19:33:20 INFO  epoch 11 evaluating [time: 1.98s, valid_score: 0.308700]
+Thu 23 Apr 2026 19:33:20 INFO  valid result: 
+recall@10 : 0.1667    mrr@10 : 0.3087    ndcg@10 : 0.1821    hit@10 : 0.6439    precision@10 : 0.1359
+Thu 23 Apr 2026 19:33:22 INFO  epoch 12 training [time: 2.54s, train loss: 24.9490]
+Thu 23 Apr 2026 19:33:24 INFO  epoch 12 evaluating [time: 1.97s, valid_score: 0.312400]
+Thu 23 Apr 2026 19:33:24 INFO  valid result: 
+recall@10 : 0.1692    mrr@10 : 0.3124    ndcg@10 : 0.186    hit@10 : 0.659    precision@10 : 0.1401
+Thu 23 Apr 2026 19:33:27 INFO  epoch 13 training [time: 2.18s, train loss: 24.3851]
+Thu 23 Apr 2026 19:33:29 INFO  epoch 13 evaluating [time: 1.89s, valid_score: 0.324900]
+Thu 23 Apr 2026 19:33:29 INFO  valid result: 
+recall@10 : 0.1786    mrr@10 : 0.3249    ndcg@10 : 0.1941    hit@10 : 0.669    precision@10 : 0.142
+Thu 23 Apr 2026 19:33:29 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:31 INFO  epoch 14 training [time: 2.14s, train loss: 23.9068]
+Thu 23 Apr 2026 19:33:33 INFO  epoch 14 evaluating [time: 1.99s, valid_score: 0.328600]
+Thu 23 Apr 2026 19:33:33 INFO  valid result: 
+recall@10 : 0.1823    mrr@10 : 0.3286    ndcg@10 : 0.1978    hit@10 : 0.673    precision@10 : 0.1442
+Thu 23 Apr 2026 19:33:33 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:35 INFO  epoch 15 training [time: 2.17s, train loss: 23.3329]
+Thu 23 Apr 2026 19:33:37 INFO  epoch 15 evaluating [time: 1.87s, valid_score: 0.339200]
+Thu 23 Apr 2026 19:33:37 INFO  valid result: 
+recall@10 : 0.1887    mrr@10 : 0.3392    ndcg@10 : 0.2041    hit@10 : 0.6841    precision@10 : 0.1467
+Thu 23 Apr 2026 19:33:37 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:39 INFO  epoch 16 training [time: 2.15s, train loss: 22.8652]
+Thu 23 Apr 2026 19:33:41 INFO  epoch 16 evaluating [time: 2.03s, valid_score: 0.341700]
+Thu 23 Apr 2026 19:33:41 INFO  valid result: 
+recall@10 : 0.1945    mrr@10 : 0.3417    ndcg@10 : 0.2076    hit@10 : 0.6921    precision@10 : 0.1485
+Thu 23 Apr 2026 19:33:41 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:43 INFO  epoch 17 training [time: 2.14s, train loss: 22.3744]
+Thu 23 Apr 2026 19:33:45 INFO  epoch 17 evaluating [time: 1.91s, valid_score: 0.351900]
+Thu 23 Apr 2026 19:33:45 INFO  valid result: 
+recall@10 : 0.1995    mrr@10 : 0.3519    ndcg@10 : 0.211    hit@10 : 0.6991    precision@10 : 0.1488
+Thu 23 Apr 2026 19:33:45 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:47 INFO  epoch 18 training [time: 2.12s, train loss: 21.8205]
+Thu 23 Apr 2026 19:33:49 INFO  epoch 18 evaluating [time: 1.84s, valid_score: 0.340400]
+Thu 23 Apr 2026 19:33:49 INFO  valid result: 
+recall@10 : 0.2009    mrr@10 : 0.3404    ndcg@10 : 0.2099    hit@10 : 0.7061    precision@10 : 0.1496
+Thu 23 Apr 2026 19:33:51 INFO  epoch 19 training [time: 2.13s, train loss: 21.5248]
+Thu 23 Apr 2026 19:33:53 INFO  epoch 19 evaluating [time: 1.98s, valid_score: 0.354500]
+Thu 23 Apr 2026 19:33:53 INFO  valid result: 
+recall@10 : 0.1993    mrr@10 : 0.3545    ndcg@10 : 0.2127    hit@10 : 0.7051    precision@10 : 0.1479
+Thu 23 Apr 2026 19:33:53 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:33:55 INFO  epoch 20 training [time: 2.12s, train loss: 20.8824]
+Thu 23 Apr 2026 19:33:57 INFO  epoch 20 evaluating [time: 1.86s, valid_score: 0.347900]
+Thu 23 Apr 2026 19:33:57 INFO  valid result: 
+recall@10 : 0.1997    mrr@10 : 0.3479    ndcg@10 : 0.2109    hit@10 : 0.6981    precision@10 : 0.1477
+Thu 23 Apr 2026 19:33:59 INFO  epoch 21 training [time: 2.08s, train loss: 20.7778]
+Thu 23 Apr 2026 19:34:01 INFO  epoch 21 evaluating [time: 1.87s, valid_score: 0.348000]
+Thu 23 Apr 2026 19:34:01 INFO  valid result: 
+recall@10 : 0.2008    mrr@10 : 0.348    ndcg@10 : 0.2113    hit@10 : 0.7011    precision@10 : 0.1483
+Thu 23 Apr 2026 19:34:03 INFO  epoch 22 training [time: 2.27s, train loss: 20.1467]
+Thu 23 Apr 2026 19:34:05 INFO  epoch 22 evaluating [time: 1.90s, valid_score: 0.349400]
+Thu 23 Apr 2026 19:34:05 INFO  valid result: 
+recall@10 : 0.201    mrr@10 : 0.3494    ndcg@10 : 0.2124    hit@10 : 0.7011    precision@10 : 0.1494
+Thu 23 Apr 2026 19:34:07 INFO  epoch 23 training [time: 2.13s, train loss: 19.5423]
+Thu 23 Apr 2026 19:34:09 INFO  epoch 23 evaluating [time: 1.90s, valid_score: 0.342800]
+Thu 23 Apr 2026 19:34:09 INFO  valid result: 
+recall@10 : 0.2004    mrr@10 : 0.3428    ndcg@10 : 0.2115    hit@10 : 0.7041    precision@10 : 0.1499
+Thu 23 Apr 2026 19:34:11 INFO  epoch 24 training [time: 2.17s, train loss: 19.1879]
+Thu 23 Apr 2026 19:34:13 INFO  epoch 24 evaluating [time: 2.00s, valid_score: 0.346000]
+Thu 23 Apr 2026 19:34:13 INFO  valid result: 
+recall@10 : 0.2051    mrr@10 : 0.346    ndcg@10 : 0.2136    hit@10 : 0.7121    precision@10 : 0.1493
+Thu 23 Apr 2026 19:34:16 INFO  epoch 25 training [time: 2.17s, train loss: 18.5939]
+Thu 23 Apr 2026 19:34:18 INFO  epoch 25 evaluating [time: 1.88s, valid_score: 0.353300]
+Thu 23 Apr 2026 19:34:18 INFO  valid result: 
+recall@10 : 0.2039    mrr@10 : 0.3533    ndcg@10 : 0.2162    hit@10 : 0.7091    precision@10 : 0.1488
+Thu 23 Apr 2026 19:34:20 INFO  epoch 26 training [time: 2.89s, train loss: 18.2570]
+Thu 23 Apr 2026 19:34:23 INFO  epoch 26 evaluating [time: 2.18s, valid_score: 0.347000]
+Thu 23 Apr 2026 19:34:23 INFO  valid result: 
+recall@10 : 0.2027    mrr@10 : 0.347    ndcg@10 : 0.2115    hit@10 : 0.7081    precision@10 : 0.1457
+Thu 23 Apr 2026 19:34:25 INFO  epoch 27 training [time: 2.12s, train loss: 17.7599]
+Thu 23 Apr 2026 19:34:27 INFO  epoch 27 evaluating [time: 1.99s, valid_score: 0.358800]
+Thu 23 Apr 2026 19:34:27 INFO  valid result: 
+recall@10 : 0.21    mrr@10 : 0.3588    ndcg@10 : 0.2181    hit@10 : 0.7262    precision@10 : 0.1495
+Thu 23 Apr 2026 19:34:27 INFO  Saving current: saved\NeuMF-Apr-23-2026_19-32-43.pth
+Thu 23 Apr 2026 19:34:29 INFO  epoch 28 training [time: 2.15s, train loss: 17.3425]
+Thu 23 Apr 2026 19:34:31 INFO  epoch 28 evaluating [time: 1.84s, valid_score: 0.343300]
+Thu 23 Apr 2026 19:34:31 INFO  valid result: 
+recall@10 : 0.2078    mrr@10 : 0.3433    ndcg@10 : 0.2115    hit@10 : 0.7071    precision@10 : 0.1457
+Thu 23 Apr 2026 19:34:33 INFO  epoch 29 training [time: 2.20s, train loss: 16.9407]
+Thu 23 Apr 2026 19:34:35 INFO  epoch 29 evaluating [time: 1.93s, valid_score: 0.346300]
+Thu 23 Apr 2026 19:34:35 INFO  valid result: 
+recall@10 : 0.2009    mrr@10 : 0.3463    ndcg@10 : 0.2074    hit@10 : 0.6981    precision@10 : 0.1419
+Thu 23 Apr 2026 19:34:37 INFO  epoch 30 training [time: 2.10s, train loss: 16.6496]
+Thu 23 Apr 2026 19:34:39 INFO  epoch 30 evaluating [time: 1.87s, valid_score: 0.339800]
+Thu 23 Apr 2026 19:34:39 INFO  valid result: 
+recall@10 : 0.1998    mrr@10 : 0.3398    ndcg@10 : 0.2059    hit@10 : 0.6991    precision@10 : 0.1416
+Thu 23 Apr 2026 19:34:41 INFO  epoch 31 training [time: 2.15s, train loss: 16.2503]
+Thu 23 Apr 2026 19:34:43 INFO  epoch 31 evaluating [time: 1.85s, valid_score: 0.348200]
+Thu 23 Apr 2026 19:34:43 INFO  valid result: 
+recall@10 : 0.2049    mrr@10 : 0.3482    ndcg@10 : 0.2114    hit@10 : 0.7051    precision@10 : 0.1434
+Thu 23 Apr 2026 19:34:45 INFO  epoch 32 training [time: 2.18s, train loss: 15.7630]
+Thu 23 Apr 2026 19:34:47 INFO  epoch 32 evaluating [time: 1.83s, valid_score: 0.338100]
+Thu 23 Apr 2026 19:34:47 INFO  valid result: 
+recall@10 : 0.1986    mrr@10 : 0.3381    ndcg@10 : 0.2041    hit@10 : 0.7051    precision@10 : 0.1402
+Thu 23 Apr 2026 19:34:49 INFO  epoch 33 training [time: 2.19s, train loss: 15.3553]
+Thu 23 Apr 2026 19:34:51 INFO  epoch 33 evaluating [time: 1.87s, valid_score: 0.335400]
+Thu 23 Apr 2026 19:34:51 INFO  valid result: 
+recall@10 : 0.2081    mrr@10 : 0.3354    ndcg@10 : 0.2071    hit@10 : 0.7151    precision@10 : 0.144
+Thu 23 Apr 2026 19:34:53 INFO  epoch 34 training [time: 2.12s, train loss: 15.0650]
+Thu 23 Apr 2026 19:34:55 INFO  epoch 34 evaluating [time: 1.97s, valid_score: 0.320600]
+Thu 23 Apr 2026 19:34:55 INFO  valid result: 
+recall@10 : 0.1989    mrr@10 : 0.3206    ndcg@10 : 0.1999    hit@10 : 0.7011    precision@10 : 0.1398
+Thu 23 Apr 2026 19:34:57 INFO  epoch 35 training [time: 2.12s, train loss: 14.6824]
+Thu 23 Apr 2026 19:34:59 INFO  epoch 35 evaluating [time: 1.85s, valid_score: 0.321600]
+Thu 23 Apr 2026 19:34:59 INFO  valid result: 
+recall@10 : 0.1939    mrr@10 : 0.3216    ndcg@10 : 0.1965    hit@10 : 0.6931    precision@10 : 0.1372
+Thu 23 Apr 2026 19:35:01 INFO  epoch 36 training [time: 2.14s, train loss: 14.4674]
+Thu 23 Apr 2026 19:35:03 INFO  epoch 36 evaluating [time: 1.84s, valid_score: 0.326000]
+Thu 23 Apr 2026 19:35:03 INFO  valid result: 
+recall@10 : 0.1994    mrr@10 : 0.326    ndcg@10 : 0.1986    hit@10 : 0.7031    precision@10 : 0.1375
+Thu 23 Apr 2026 19:35:05 INFO  epoch 37 training [time: 2.17s, train loss: 14.1664]
+Thu 23 Apr 2026 19:35:07 INFO  epoch 37 evaluating [time: 1.87s, valid_score: 0.324900]
+Thu 23 Apr 2026 19:35:07 INFO  valid result: 
+recall@10 : 0.2002    mrr@10 : 0.3249    ndcg@10 : 0.201    hit@10 : 0.6991    precision@10 : 0.1385
+Thu 23 Apr 2026 19:35:09 INFO  epoch 38 training [time: 2.20s, train loss: 13.7379]
+Thu 23 Apr 2026 19:35:11 INFO  epoch 38 evaluating [time: 1.87s, valid_score: 0.338700]
+Thu 23 Apr 2026 19:35:11 INFO  valid result: 
+recall@10 : 0.2005    mrr@10 : 0.3387    ndcg@10 : 0.2062    hit@10 : 0.7061    precision@10 : 0.1395
+Thu 23 Apr 2026 19:35:11 INFO  Finished training, best eval result in epoch 27

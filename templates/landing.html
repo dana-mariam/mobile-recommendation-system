@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart AI Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:350px;
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 40px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h1{
+    font-size:32px;
+}
+
+span{
+    color:#00d4ff;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#00d4ff,#0072ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Smart <span>AI</span> Store</h1>
+    <p>AI-powered personalized shopping</p>
+
+    <!-- 🔥 مهم: POST إلى dashboard -->
+    <form method="POST" action="/dashboard">
+        <input name="user_id" placeholder="User ID" required>
+        <input name="username" placeholder="Your Name" required>
+        <button type="submit">Enter Store →</button>
+    </form>
+</div>
+
+</body>
+</html>

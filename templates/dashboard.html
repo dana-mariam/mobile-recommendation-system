@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart AI Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI';
+    background:#0f172a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:#020617;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    padding:40px;
+}
+
+input{
+    padding:12px;
+    width:300px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+/* HISTORY */
+.history{
+    text-align:center;
+    font-size:15px;
+    color:gray;
+    margin-top:10px;
+}
+
+.history span{
+    margin:5px;
+    padding:6px 12px;
+    background:#1e293b;
+    border-radius:15px;
+    display:inline-block;
+}
+
+/* RESULT */
+.result{
+    text-align:center;
+    margin-top:20px;
+}
+
+.result-card{
+    display:inline-block;
+    background:#1e293b;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.result-card img{
+    width:220px;
+    height:160px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+/* PRODUCTS */
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.card{
+    width:200px;
+    background:#1e293b;
+    margin:10px;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    background:#111;
+}
+
+.card-title{
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Smart AI Store</h2>
+<div>Welcome {{username}}</div>
+</header>
+
+<div class="search-box">
+
+<form method="POST">
+<input name="item_id" list="recent-list" placeholder="Search product...">
+<button>Search</button>
+</form>
+
+<!-- 🔥 القائمة المنسدلة -->
+<datalist id="recent-list">
+    {% for h in history %}
+        <option value="{{h}}">
+    {% endfor %}
+</datalist>
+
+<div class="history">
+Recent:
+{% for h in history %}
+<span>{{h}}</span>
+{% endfor %}
+</div>
+
+</div>
+
+<!-- 🔥 المنتج اللي بحث عنه -->
+{% if current_item %}
+<div class="result">
+<h2>You searched for:</h2>
+
+<div class="result-card">
+<img src="{{ url_for('static', filename='images/' + (current_image if current_image else 'default.jfif')) }}">
+<h3>{{ current_item }}</h3>
+</div>
+
+</div>
+{% endif %}
+
+<h2 style="text-align:center;">Recommended For You</h2>
+
+<div class="products">
+{% for r in recs %}
+<div class="card">
+<img src="{{ url_for('static', filename='images/' + image_map.get(r, 'default.jfif')) }}">
+<div class="card-title">{{r}}</div>
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>
